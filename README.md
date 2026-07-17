@@ -62,3 +62,4 @@ Cobrem: extração/priorização de datas, classificação de tipo (incl. nomes 
 - **OCR**: digitalizações muito degradadas (baixa resolução, manchas, carimbos sobre o texto) podem sair ilegíveis mesmo com deskew — esses casos caem em "Requer revisão" em vez de gerar dados errados.
 - **Nome da empresa** é o nome da subpasta (com a formatação original); não há normalização para razão social.
 - **Validade**: só as 6 primeiras páginas de cada PDF são examinadas (`CONFIG.OCR_MAX_PAGES`).
+"# Document-guardian" 
