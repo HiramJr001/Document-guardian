@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Guardian · Inovare</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- pdf.js 3.11.174: última versão com build clássico (não-módulo) no cdnjs.
+     A 4.x só existe como módulo ES (.mjs) — carregá-la como script falha em
+     silêncio e derruba a leitura de TODOS os PDFs. Não atualizar sem migrar. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════ HOME (landing) ═══════════════ -->
+<section id="screen-home" class="screen active">
+  <div class="landing">
+
+    <!-- nav -->
+    <nav class="landing-nav">
+      <div class="dash-brand">
+        <div class="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg></div>
+        <div>
+          <div class="brand-name">Document Guardian</div>
+          <div class="dash-sub">Inovare · Hub de Ferramentas</div>
+        </div>
+      </div>
+      <button id="btn-theme-toggle-home" class="btn btn-ghost" onclick="document.getElementById('btn-theme-toggle')?.click()">Tema</button>
+    </nav>
+
+    <!-- hero -->
+    <div class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="home-kicker-row">
+        <span class="kicker kicker-box">VENCIMENTOS · 100% LOCAL</span>
+        <span class="rule"></span>
+      </div>
+      <h1 class="app-title">Nenhum alvará<br><span class="grad">vence em silêncio.</span></h1>
+      <p class="app-subtitle">O Document Guardian varre a pasta dos seus clientes, lê cada alvará, licença e certidão — inclusive digitalizações — e mostra o que está vencendo, com nível de confiança e revisão em um clique.</p>
+
+      <div class="home-actions">
+        <button id="btn-select-folder" class="btn btn-primary btn-lg">Selecionar pasta →</button>
+        <button id="btn-reopen-folder" class="btn btn-secondary btn-lg hidden">↻ Reabrir pasta</button>
+        <button id="btn-view-previous" class="btn btn-secondary btn-lg hidden">Ver última análise</button>
+      </div>
+
+      <div class="hero-props">
+        <div class="hero-prop"><span class="dot dot-lima"></span>Nada sai da sua máquina</div>
+        <div class="hero-prop"><span class="dot dot-indigo"></span>OCR em português, multipágina</div>
+        <div class="hero-prop"><span class="dot dot-success"></span>Excel pronto para o cliente</div>
+      </div>
+    </div>
+
+    <!-- resumo da pasta selecionada -->
+    <div id="folder-summary" class="folder-summary-card hidden">
+      <p id="summary-scanning" class="summary-line">Escaneando...</p>
+      <div class="summary-grid">
+        <div class="summary-stat"><div class="num" id="summary-companies">0</div><div class="label">Empresas</div></div>
+        <div class="summary-stat"><div class="num" id="summary-docs">0</div><div class="label">Documentos</div></div>
+        <div class="summary-stat"><div class="num" id="summary-pdf">0</div><div class="label">PDFs</div></div>
+        <div class="summary-stat"><div class="num" id="summary-img">0</div><div class="label">Imagens</div></div>
+        <div class="summary-stat"><div class="num" id="summary-time">—</div><div class="label">Tempo estimado</div></div>
+      </div>
+      <button id="btn-start-analysis" class="btn btn-primary hidden" style="width:100%;">Iniciar análise →</button>
+    </div>
+
+    <!-- como funciona -->
+    <div class="landing-section">
+      <div class="section-head"><h2>Como funciona</h2><span class="rule"></span></div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Aponte a pasta</h3>
+          <p>Selecione a pasta raiz do Dropbox — uma subpasta por empresa cliente. Na próxima visita, um clique reabre tudo.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Varredura local</h3>
+          <p>PDFs, digitalizações, DOCX e planilhas são lidos no seu navegador. OCR corrige páginas tortas e de cabeça para baixo.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Revise e exporte</h3>
+          <p>Painel com vencidos e próximos, confiança por documento, correção manual em um clique e Excel formatado.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- features bento -->
+    <div class="landing-section">
+      <div class="section-head"><h2>Feito para o dia a dia do escritório</h2><span class="rule"></span></div>
+      <div class="bento-grid">
+        <div class="bento-card bento-wide">
+          <div class="bento-code">OCR</div>
+          <h3>Lê até digitalização ruim</h3>
+          <p>Contraste automático, correção de rotação e leitura de várias páginas — a validade pode estar na página 3, com carimbo torto, que ele encontra. E entende "válido por 1 ano a contar da emissão".</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-code">CF</div>
+          <h3>Confiança explícita</h3>
+          <p>Cada documento carrega uma pontuação 0–100. Nada é "adivinhado" em silêncio.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-code">RV</div>
+          <h3>Revisão em 1 clique</h3>
+          <p>Clique na linha, veja o texto extraído e corrija tipo ou data. A correção fica salva para sempre.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-code">XL</div>
+          <h3>Excel para o cliente</h3>
+          <p>Relatório com status colorido, obrigações e motivos de revisão.</p>
+        </div>
+        <div class="bento-card bento-wide">
+          <div class="bento-code">PR</div>
+          <h3>Privacidade por arquitetura</h3>
+          <p>CNPJs, certidões e dados fiscais dos seus clientes nunca saem do seu computador. Sem servidor, sem upload, sem conta — o processamento inteiro acontece no navegador.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="landing-footer">
+      <span class="kicker">INOVARE CONTABILIDADE</span>
+      <span class="muted">Chrome ou Edge · dados 100% locais</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════════ PROGRESS ═══════════════ -->
+<section id="screen-progress" class="screen">
+  <div class="progress-wrap">
+    <div class="progress-kicker">Varredura em andamento</div>
+    <h2>Processando documentos</h2>
+    <p class="muted">OCR multipágina, classificação e pontuação de confiança — arquivos já processados saem do cache.</p>
+    <div class="progress-bar-track"><div id="progress-bar-fill" class="progress-bar-fill"></div></div>
+    <p><span id="progress-count">0 / 0</span></p>
+    <div class="progress-stats">
+      <div class="progress-stat"><div class="label">Empresa atual</div><div class="value" id="progress-company">—</div></div>
+      <div class="progress-stat"><div class="label">Documento atual</div><div class="value" id="progress-document">—</div></div>
+      <div class="progress-stat"><div class="label">Velocidade</div><div class="value" id="progress-speed">—</div></div>
+      <div class="progress-stat"><div class="label">Tempo restante</div><div class="value" id="progress-eta">—</div></div>
+    </div>
+    <div style="margin-top:28px;">
+      <button id="btn-cancel-scan" class="btn btn-secondary">Cancelar varredura</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<section id="screen-dashboard" class="screen">
+  <div class="dash-header">
+    <div class="dash-brand">
+      <div class="logo-mark">DG</div>
+      <div>
+        <h1>Document Guardian</h1>
+        <div class="dash-sub">Inovare Contabilidade · Vencimentos</div>
+      </div>
+    </div>
+    <div class="dash-actions">
+      <button id="btn-back-home" class="btn btn-ghost">← Início</button>
+      <button id="btn-theme-toggle" class="btn btn-ghost">Tema</button>
+      <button id="btn-export-excel" class="btn btn-primary">Exportar Excel ↓</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button id="tab-dashboard" class="tab-btn active">Dashboard</button>
+    <button id="tab-tabela" class="tab-btn">Tabela</button>
+    <button id="tab-logs" class="tab-btn">Logs</button>
+    <button id="tab-config" class="tab-btn">Configurações</button>
+  </div>
+
+  <div id="panel-dashboard" class="tab-panel active">
+    <div class="section-head"><h2>Visão geral</h2><span class="rule"></span></div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-num" id="card-empresas">0</div><div class="card-label">Empresas</div></div>
+      <div class="card"><div class="card-num" id="card-documentos">0</div><div class="card-label">Documentos</div></div>
+      <div class="card"><div class="card-num" id="card-vencidos">0</div><div class="card-label">Vencidos</div></div>
+      <div class="card"><div class="card-num" id="card-proximos">0</div><div class="card-label">Próx. vencimento</div></div>
+      <div class="card card-clickable card-revisao" id="card-revisao-wrap" title="Clique para ver os itens que precisam de revisão manual"><div class="card-num" id="card-revisao">0</div><div class="card-label">Requer revisão</div></div>
+      <div class="card"><div class="card-num" id="card-ocr">0</div><div class="card-label">OCR realizados</div></div>
+      <div class="card"><div class="card-num" id="card-tempo">0s</div><div class="card-label">Tempo de processamento</div></div>
+      <div class="card"><div class="card-num" id="card-velocidade">0</div><div class="card-label">Velocidade média</div></div>
+    </div>
+  </div>
+
+  <div id="panel-tabela" class="tab-panel">
+    <div class="section-head"><h2>Documentos</h2><span class="rule"></span></div>
+    <div class="filters-row">
+      <input type="text" id="filter-busca" placeholder="Buscar empresa ou documento...">
+      <select id="filter-empresa"><option value="">Todas as empresas</option></select>
+      <select id="filter-tipo"><option value="">Todos os tipos</option></select>
+      <select id="filter-status">
+        <option value="">Todos os status</option>
+        <option value="EXPIRADO">Expirado</option>
+        <option value="CRITICO">Crítico (≤7d)</option>
+        <option value="ATENCAO">Atenção (≤15d)</option>
+        <option value="PROXIMO">Próximo (≤30d)</option>
+        <option value="VALIDO">Válido</option>
+        <option value="NEEDS_REVIEW">⚠ Requer revisão (todos)</option>
+        <option value="REVISAO">Confiança baixa</option>
+        <option value="DESCONHECIDO">Data não encontrada</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Empresa</th><th>Documento</th><th>Tipo</th><th>Validade</th><th>Dias</th><th>Status</th><th>Confiança</th><th>Obrigação</th><th>Caminho</th>
+        </tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <div class="pagination">
+        <span class="muted" id="table-info"></span>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-prev-page" class="btn btn-secondary">← Anterior</button>
+          <button id="btn-next-page" class="btn btn-secondary">Próxima →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-logs" class="tab-panel">
+    <div class="section-head"><h2>Ocorrências da varredura</h2><span class="rule"></span></div>
+    <div class="table-wrap" id="logs-body"></div>
+  </div>
+
+  <div id="panel-config" class="tab-panel">
+    <div class="section-head"><h2>Configurações</h2><span class="rule"></span></div>
+    <div class="notice-banner">
+      <span class="bang">!</span>
+      <div><b>Processamento 100% local.</b> Os documentos são lidos e classificados no seu navegador — nada é enviado para servidores externos.</div>
+    </div>
+    <div class="config-grid">
+      <div class="config-row"><span>Limpar cache local (IndexedDB)</span><button id="btn-clear-cache" class="btn btn-secondary">Limpar</button></div>
+      <div class="config-row"><span>Dias de alerta — crítico / atenção / aviso</span><span class="muted">7 / 15 / 30</span></div>
+      <div class="config-row"><span>OCR</span><span class="muted">Tesseract.js · português · multipágina</span></div>
+      <div class="config-row"><span>Limiares de confiança — alta / baixa</span><span class="muted">70 / 45</span></div>
+    </div>
+
+    <div class="section-head" style="margin-top:36px;"><h2>IA híbrida (Claude)</h2><span class="rule"></span></div>
+    <div class="notice-banner">
+      <span class="bang">!</span>
+      <div><b>Com a IA ligada, dados saem da sua máquina.</b> O texto extraído dos documentos <b>incertos</b> (confiança abaixo de alta ou sem data) é enviado à API da Anthropic com a sua chave — mesma arquitetura do Extrator de Documentos do Hub. Os casos claros continuam 100% locais. A chave fica salva apenas neste navegador.</div>
+    </div>
+    <div class="config-grid">
+      <div class="config-row">
+        <span>Ativar classificação com IA para documentos incertos</span>
+        <input type="checkbox" id="ai-enabled" style="width:17px;height:17px;accent-color:var(--indigo);cursor:pointer;">
+      </div>
+      <div class="config-row">
+        <span>Chave da API Anthropic</span>
+        <input type="password" id="ai-key" placeholder="sk-ant-..." autocomplete="off">
+      </div>
+      <div class="config-row">
+        <span class="muted">Modelo: Claude Haiku 4.5 · ~US$ 1 a cada ~1.500 documentos incertos</span>
+        <button id="btn-save-ai" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MODAL DE REVISÃO ═══════════════ -->
+<div id="detail-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="kicker" style="margin-bottom:6px;">REVISAR DOCUMENTO</div>
+        <h3 id="modal-doc-name">—</h3>
+        <div class="modal-meta">
+          <span id="modal-empresa">—</span>
+          <span class="modal-path" id="modal-path">—</span>
+        </div>
+      </div>
+      <button id="btn-modal-close" class="btn btn-ghost" title="Fechar (Esc)">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-col">
+        <div class="modal-field">
+          <label>STATUS ATUAL</label>
+          <div id="modal-status">—</div>
+        </div>
+        <div class="modal-field">
+          <label>CONFIANÇA</label>
+          <div id="modal-conf">—</div>
+        </div>
+        <div class="modal-field">
+          <label>MOTIVOS</label>
+          <ul id="modal-motivos" class="modal-motivos"></ul>
+        </div>
+        <div class="modal-field">
+          <label>CORRIGIR TIPO</label>
+          <select id="modal-tipo"></select>
+        </div>
+        <div class="modal-field">
+          <label>CORRIGIR DATA DE VALIDADE</label>
+          <input type="date" id="modal-data">
+          <div class="muted" style="margin-top:6px;">Deixe vazio se o documento não tem validade.</div>
+        </div>
+        <button id="btn-modal-save" class="btn btn-primary" style="width:100%;margin-top:8px;">Confirmar dados ✓</button>
+      </div>
+      <div class="modal-col">
+        <div class="modal-field" style="height:100%;display:flex;flex-direction:column;">
+          <label>TEXTO EXTRAÍDO DO DOCUMENTO</label>
+          <pre id="modal-texto" class="modal-texto"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

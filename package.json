@@ -1,0 +1,14 @@
+{
+  "name": "document-guardian",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Controle de vencimento de documentos 100% client-side. package.json existe APENAS para os testes (Vitest) — o app roda sem build step, direto no navegador.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}
